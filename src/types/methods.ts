@@ -88,15 +88,6 @@ export interface PayParams {
   bank_identifier?: string;
 }
 
-export interface VerifyAddressParams {
-  customer_id: string;
-  customer_name: string;
-  permissions?: Array<LeanPermission>;
-  access_token?: string;
-  destination_alias?: string;
-  destination_avatar?: string;
-}
-
 export interface AuthorizeConsentParams {
   consent_id: string;
   customer_id: string;

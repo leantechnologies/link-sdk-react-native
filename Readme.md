@@ -173,7 +173,7 @@ enum LeanLanguage {
 
 ## Methods
 
-The LinkSDK supports multiple methods: `connect`, `reconnect`, `createPaymentSource`, `updatePaymentSource`, `pay`, `createBeneficiary`, `verifyAddress`, `authorizeConsent`, `checkout`, `manageConsents`, and `captureRedirect`.
+The LinkSDK supports multiple methods: `connect`, `reconnect`, `createPaymentSource`, `updatePaymentSource`, `pay`, `createBeneficiary`, `authorizeConsent`, `checkout`, `manageConsents`, and `captureRedirect`.
 
 ### connect
 
@@ -336,28 +336,6 @@ lean.current?.createBeneficiary({
 | access_token           | `string` | False    | Access token for authentication                   |
 | destination_alias      | `string` | False    | Alias for the destination                         |
 | destination_avatar     | `string` | False    | Avatar URL for the destination                    |
-
----
-
-### verifyAddress
-
-Use verifyAddress to verify customer address information.
-
-```typescript
-lean.current?.verifyAddress({
-  customer_id: 'CUSTOMER_ID',
-  customer_name: 'John Doe',
-});
-```
-
-| Parameter          | Type               | Required | Description                     |
-| ------------------ | ------------------ | -------- | ------------------------------- |
-| customer_id        | `string`           | True     | The Customer ID                 |
-| customer_name      | `string`           | True     | Customer's full name            |
-| permissions        | `LeanPermission[]` | False    | Array of permissions            |
-| access_token       | `string`           | False    | Access token for authentication |
-| destination_alias  | `string`           | False    | Alias for the destination       |
-| destination_avatar | `string`           | False    | Avatar URL for the destination  |
 
 ---
 

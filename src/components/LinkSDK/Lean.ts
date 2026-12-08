@@ -10,7 +10,6 @@ import {
   CreatePaymentSourceParams,
   UpdatePaymentSourceParams,
   PayParams,
-  VerifyAddressParams,
   AuthorizeConsentParams,
   CheckoutParams,
   ManageConsentsParams,
@@ -76,7 +75,6 @@ export const Methods = {
   CREATE_BENEFICIARY: 'createBeneficiary',
   CREATE_PAYMENT_SOURCE: 'createPaymentSource',
   UPDATE_PAYMENT_SOURCE: 'updatePaymentSource',
-  VERIFY_ADDRESS: 'verifyAddress',
   AUTHORIZE_CONSENT: 'authorizeConsent',
   CHECKOUT: 'checkout',
   MANAGE_CONSENTS: 'manageConsents',
@@ -528,37 +526,6 @@ class Lean {
       [Params.DESTINATION_AVATAR]: destination_avatar,
       [Params.BANK_IDENTIFIER]: bank_identifier,
       [Params.RISK_DETAILS]: this.serializeRiskDetails(risk_details),
-    });
-
-    url += `&${this.toURLString(methodParams)}`;
-    url += this.getCustomizationString();
-
-    return url;
-  }
-
-  verifyAddress({
-    permissions,
-    customer_id,
-    customer_name,
-    access_token,
-    destination_alias,
-    destination_avatar,
-  }: VerifyAddressParams): string {
-    let url = this.baseUrl;
-
-    const methodParams = new URLSearchParams();
-    methodParams.append('method', Methods.VERIFY_ADDRESS);
-    methodParams.append(Params.CUSTOMER_ID, customer_id);
-    methodParams.append(Params.CUSTOMER_NAME, customer_name);
-
-    // Add permissions array
-    this.appendPermissions(methodParams, permissions);
-
-    // Add optional params
-    this.appendOptionalParams(methodParams, {
-      [Params.ACCESS_TOKEN]: access_token,
-      [Params.DESTINATION_ALIAS]: destination_alias,
-      [Params.DESTINATION_AVATAR]: destination_avatar,
     });
 
     url += `&${this.toURLString(methodParams)}`;
