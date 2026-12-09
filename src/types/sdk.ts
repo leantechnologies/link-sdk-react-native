@@ -12,7 +12,6 @@ import {
   CreatePaymentSourceParams,
   UpdatePaymentSourceParams,
   PayParams,
-  VerifyAddressParams,
   AuthorizeConsentParams,
   CheckoutParams,
   ManageConsentsParams,
@@ -76,7 +75,6 @@ export interface LinkSDKRef {
   createPaymentSource: (params: CreatePaymentSourceParams) => void;
   updatePaymentSource: (params: UpdatePaymentSourceParams) => void;
   pay: (params: PayParams) => void;
-  verifyAddress: (params: VerifyAddressParams) => void;
   authorizeConsent: (params: AuthorizeConsentParams) => void;
   checkout: (params: CheckoutParams) => void;
   manageConsents: (params: ManageConsentsParams) => void;

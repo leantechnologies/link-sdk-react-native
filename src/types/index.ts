@@ -27,7 +27,6 @@ export type {
   CreatePaymentSourceParams,
   UpdatePaymentSourceParams,
   PayParams,
-  VerifyAddressParams,
   AuthorizeConsentParams,
   CheckoutParams,
   ManageConsentsParams,

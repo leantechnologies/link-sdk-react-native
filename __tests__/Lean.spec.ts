@@ -328,35 +328,6 @@ describe('Lean SDK', () => {
     });
   });
 
-  describe('verifyAddress', () => {
-    it('partial params: returns the correct URL', () => {
-      const expectedUrl = `${BASE_URL}&method=verifyAddress&customer_id=test-customer-id&customer_name=test-customer-name&permissions=identity`;
-
-      const initializationURL = lean.verifyAddress({
-        customer_id: 'test-customer-id',
-        customer_name: 'test-customer-name',
-        permissions: [LeanPermission.Identity],
-      });
-
-      expect(initializationURL).toBe(expectedUrl);
-    });
-
-    it('all params: returns the correct URL', () => {
-      const expectedUrl = `${BASE_URL}&method=verifyAddress&customer_id=test-customer-id&customer_name=test-customer-name&permissions=identity&access_token=test-access-token&destination_alias=Test%20Co.&destination_avatar=https%3A%2F%2Fdev.leantech.me%2Fsuccess.png`;
-
-      const initializationURL = lean.verifyAddress({
-        customer_id: 'test-customer-id',
-        customer_name: 'test-customer-name',
-        permissions: [LeanPermission.Identity],
-        access_token: 'test-access-token',
-        destination_alias: 'Test Co.',
-        destination_avatar: 'https://dev.leantech.me/success.png',
-      });
-
-      expect(initializationURL).toBe(expectedUrl);
-    });
-  });
-
   describe('checkout', () => {
     it('partial params: returns the correct URL', () => {
       const expectedUrl = `${BASE_URL}&method=checkout&payment_intent_id=617207b3-a4d4-4413-ba1b-b8d32efd58a0&success_redirect_url=https%3A%2F%2Fdev.leantech.me%2Fsuccess&fail_redirect_url=https%3A%2F%2Fdev.leantech.me%2Ffail`;

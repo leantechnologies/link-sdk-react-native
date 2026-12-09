@@ -88,7 +88,6 @@ const LinkSDK = forwardRef<LinkSDKRef, LinkSDKProps>(
       createPaymentSource: createMethodWrapper(Methods.CREATE_PAYMENT_SOURCE),
       updatePaymentSource: createMethodWrapper(Methods.UPDATE_PAYMENT_SOURCE),
       pay: createMethodWrapper(Methods.PAY),
-      verifyAddress: createMethodWrapper(Methods.VERIFY_ADDRESS),
       authorizeConsent: createMethodWrapper(Methods.AUTHORIZE_CONSENT),
       checkout: createMethodWrapper(Methods.CHECKOUT),
       manageConsents: createMethodWrapper(Methods.MANAGE_CONSENTS),
